@@ -4,4 +4,5 @@ A fighting game progress tracker that shows win rate, match results by session, 
 
 ## Live demo
 
-[Open the tracker](https://andyjm24.github.io/comp584-chart.js/)
+[Tracker](https://andyjm24.github.io/comp584-chart.js/)
+[Chart.js presentation](presentation.pdf)
