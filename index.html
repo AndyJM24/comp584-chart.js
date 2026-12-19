@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Universal Fighting Game Progress Tracker</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- loads Chart.js before script.js runs -->
+  <script defer src="vendor/chart.umd.js"></script>
+  <script defer src="script.js"></script>
+</head>
+<body>
+  <main class="tracker">
+    <header class="intro">
+      <h1>Universal Fighting Game Progress Tracker</h1>
+      <p>Compare match results and rank points across sessions.</p>
+    </header>
+
+    <!-- enters the stats for one session -->
+    <section class="session-entry" aria-labelledby="entry-title">
+      <h2 id="entry-title">Log a session</h2>
+      <form id="session-form">
+        <label for="wins">Wins
+          <input id="wins" name="wins" type="number" min="0" step="1" required>
+        </label>
+        <label for="losses">Losses
+          <input id="losses" name="losses" type="number" min="0" step="1" required>
+        </label>
+        <label for="rank">Current rank points
+          <input id="rank" name="rank" type="number" min="0" step="1" required>
+        </label>
+        <label for="session-date">Date played
+          <input id="session-date" name="sessionDate" type="date" required>
+        </label>
+        <button type="submit">Add session</button>
+        <button type="button" id="reset-sessions" class="secondary">Reset sample data</button>
+      </form>
+      <p id="status" role="status">Showing four SAMPLE sessions in sample history.</p>
+    </section>
+
+    <!-- Chart.js draws one chart on each canvas -->
+    <div class="charts">
+      <section class="panel" aria-labelledby="record-title">
+        <h2 id="record-title">Overall record</h2>
+        <p id="record" class="summary"></p>
+        <div class="chart">
+          <canvas id="record-chart" role="img" aria-label="Doughnut chart of total wins and losses" aria-describedby="record"></canvas>
+        </div>
+      </section>
+      <section class="panel" aria-labelledby="results-title">
+        <h2 id="results-title">Wins and losses by session</h2>
+        <div class="chart">
+          <canvas id="results-chart" role="img" aria-label="Bar chart of wins and losses by session"></canvas>
+        </div>
+      </section>
+      <section class="panel" aria-labelledby="rank-title">
+        <h2 id="rank-title">Current rank points over time</h2>
+        <div class="chart">
+          <canvas id="rank-chart" role="img" aria-label="Line chart of current rank points by date played"></canvas>
+        </div>
+      </section>
+    </div>
+
+    <section class="history" aria-labelledby="history-title">
+      <h2 id="history-title">Session history</h2>
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Session</th>
+            <th scope="col">Wins</th>
+            <th scope="col">Losses</th>
+            <th scope="col">Current rank points</th>
+          </tr>
+        </thead>
+        <!-- fills this part of the table with the sessions -->
+        <tbody id="session-history"></tbody>
+      </table>
+    </section>
+  </main>
+</body>
+</html>
