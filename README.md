@@ -1,10 +1,7 @@
-# COMP 584 Extra Credit - Chart.js
+# COMP 584-Chart.js
+A fighting game progress tracker that shows win rate, match results by session, and rank points using Chart.js.
 
-A fighting game progress tracker that shows win rate, match results by session, and rank points with Chart.js.
-
-## Run locally
-
-Open `index.html` in your browser. The demo starts with four sample sessions.
+Have to run locally
 
 ## Live demo
 
